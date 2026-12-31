@@ -38,14 +38,7 @@ h1{font-size:clamp(28px,5vw,54px);font-weight:900;letter-spacing:.04em;text-tran
 @keyframes blink{50%{opacity:.25}}
 .legend{text-align:center;color:var(--dim);font-size:11.5px;margin:0 0 18px;letter-spacing:.03em}
 .legend b{color:var(--ok)}
-.statsbanner{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:20px}
-.sstat{position:relative;overflow:hidden;max-width:100%;box-sizing:border-box;border:1px solid var(--red);border-radius:8px;padding:12px 24px;font-size:clamp(15px,2.2vw,21px);font-weight:900;
-  letter-spacing:.04em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,rgba(185,28,28,.5),rgba(20,10,12,.9));
-  box-shadow:0 0 22px rgba(255,42,60,.3),inset 0 0 18px rgba(255,42,60,.15);animation:popIn .5s both}
-.sstat::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
-  transform:skewX(-25deg);animation:sweep 3.2s infinite}
-.sstat:nth-child(2){animation-delay:.12s;border-color:var(--gold);background:linear-gradient(135deg,rgba(180,110,10,.45),rgba(20,10,12,.9));box-shadow:0 0 22px rgba(255,183,3,.25)}
-@keyframes sweep{0%{left:-120%}45%,100%{left:160%}}
+45%,100%{left:160%}}
 @keyframes popIn{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -97,15 +90,11 @@ button.reset{margin-top:20px;background:linear-gradient(90deg,#5b121b,#2a0b10);b
 <div class="hero">
 <div class="eyebrow">Blood Strike · Modo Zombi · Colección 64/65</div>
 <h1>Armado del Escuadrón Suicida</h1>
-<div class="squad">TerrakuVT &nbsp; TrollVT &nbsp; Goku &nbsp; Pou Prime</div>
+<div class="squad">Terraku &nbsp; TrollVt &nbsp; Goku &nbsp; Pou Prime</div>
 <p class="legend">Número = prioridad global · Clic en un icono = <b>conseguido ✓</b></p>
 </div>
-<div class="statsbanner">
-<div class="sstat">+760% de Daño</div>
-<div class="sstat">Capacidad de cargador +360%</div>
-</div>
 <div class="progress-wrap">
-<div class="progress-txt"><span id="progress"></span><span>OBJETIVO: Seguirnos en Nuestras Redes</span></div>
+<div class="progress-txt"><span id="progress"></span><span>OBJETIVO: Ayudarte :) </span></div>
 <div class="track"><div class="fill" id="barFill"></div></div>
 </div>
 <h2 class="t-prim">Primordial</h2>
