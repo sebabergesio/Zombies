@@ -56,8 +56,6 @@ h2{margin-top:24px}
 h2.t-prim{color:var(--red);text-shadow:0 0 14px rgba(255,42,60,.7)}
 h2.t-sec{color:var(--gold);text-shadow:0 0 12px rgba(255,183,3,.5)}
 h2.t-sec::before{background:var(--gold);box-shadow:0 0 10px var(--gold)}
-h2.t-ter{color:#9aa2b1;text-shadow:0 0 10px rgba(154,162,177,.35)}
-h2.t-ter::before{background:#9aa2b1;box-shadow:0 0 8px #9aa2b1}
 h2.t-frag{color:var(--ok);text-shadow:0 0 12px rgba(57,255,136,.45)}
 h2.t-frag::before{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}
@@ -101,8 +99,6 @@ button.reset{margin-top:20px;background:linear-gradient(90deg,#5b121b,#2a0b10);b
 <div class="grid" id="rowPrim"></div>
 <h2 class="t-sec">Secundarios</h2>
 <div class="grid" id="rowSec"></div>
-<h2 class="t-ter">Terciarios</h2>
-<div class="grid" id="rowTer"></div>
 <h2 class="t-frag">Fragmentos · orden de prioridad</h2>
 <div class="grid" id="rowFrag"></div>
 <button class="reset" id="reset">Reiniciar marcados</button>
@@ -207,7 +203,7 @@ const PRESETS = [
 {key:'pi',name:'Pistola',sets:{salva:4},once:[14,33,27,1,23,41,26,3,17,18,21,44,7,30,38,22,31,36,15,29,25,40,64,9],frag:{53:5,58:3,63:3,56:3,57:2,61:1}},
 {key:'co',name:'Lanzador',sets:{apertura:4},once:[30,33,27,1,7,22,23,17,18,21,25,40,3,44,19,43,2,45,50,28,64,20,31,29],frag:{53:5,63:3,56:3,59:2,61:1,57:1,54:2}},
 {key:'mini',name:'Mini · tu build (18)',sets:{certero:4},once:[2,4,7,14,17,18,20,22,23,25,26,30,31,36,13,40,41,51],frag:{53:5,58:3,63:3,56:3,57:1}},
-{key:'minipro',name:'Mini · mejorada (1 arma)',sets:{certero:4},once:[25,14,33,30,23,26,40,17,18,22,31,7,36,28,35,20,15,2,4,51],frag:{53:10,58:6,63:6,56:5,57:6,62:4}}
+{key:'minipro',name:'Mini · mejorada (1 arma)',sets:{certero:4},once:[25,14,33,30,26,40,7,18,22,36,23,31,35,20,45,51],frag:{53:10,58:6,63:6,56:5,57:6,62:4}}
 ];
 
 
@@ -215,10 +211,10 @@ const PRESETS = [
 
 const def=PRESETS.find(p=>p.key==='minipro');
 const state={once:{},frag:{},sets:{},gotOnce:{},gotFrag:{},gotSets:{}};
-const st=localStorage.getItem('bs_only_v3');
+const st=localStorage.getItem('bs_only_v5');
 if(st){ try{const o=JSON.parse(st);['once','frag','sets','gotOnce','gotFrag','gotSets'].forEach(k=>Object.assign(state[k],o[k]||{}));}catch(e){} }
 else{ def.once.forEach(i=>state.once[i]=true);Object.assign(state.frag,def.frag);Object.assign(state.sets,def.sets||{}); }
-const save=()=>localStorage.setItem('bs_only_v3',JSON.stringify(state));
+const save=()=>localStorage.setItem('bs_only_v5',JSON.stringify(state));
 const img=id=>'<img src="'+ICONS[String(id).padStart(2,'0')]+'" alt="">';
 const num=v=>Math.round(v);
 const sum=(a,k)=>a.reduce((x,p)=>x+(p[k]||0),0);
@@ -249,8 +245,7 @@ function render(){
   };
   document.getElementById('rowPrim').innerHTML=ac.map(s=>'<div class="setchip '+(state.gotSets[s.key]?'got':'')+'" title="'+s.t4+'">'+s.name+' '+state.sets[s.key]+'p</div>').join('');
   tier(PRIORITY.slice(0,6),'rowPrim');
-  tier(PRIORITY.slice(6,13),'rowSec');
-  tier(PRIORITY.slice(13),'rowTer');
+  tier(PRIORITY.slice(6),'rowSec');
   document.getElementById('rowFrag').innerHTML=fr.map((p,i)=>'<div class="chip '+(state.gotFrag[p.id]?'got':'')+'" data-f="'+p.id+'" style="animation-delay:'+((on.length+i)*22)+'ms" title="F'+(i+1)+'. '+p.name+' ('+state.frag[p.id]+' copias) — '+p.eff+'">'+img(p.id)+'<span class="n">F'+(i+1)+'</span>'+(state.gotFrag[p.id]?'<span class="ok">✓</span>':'')+'</div>').join('');
   document.querySelectorAll('[data-o],[data-f]').forEach(c=>c.addEventListener('click',()=>{
     const key=c.dataset.o?'gotOnce':'gotFrag', id=+(c.dataset.o||c.dataset.f);
